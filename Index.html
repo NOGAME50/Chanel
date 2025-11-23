@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+  <meta charset="UTF-8">
+  <title>NOGAME CHANEL</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-image: url('images/background.jpg'); / mete foto background ou /
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #000;
+    }
+    header {
+      background: rgba(0, 153, 51, 0.9);
+      padding: 30px;
+      text-align: center;
+      border-bottom: 3px solid #ff6600;
+    }
+    header img {
+      width: 120px;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      font-size: 2.8em;
+      color: #ff6600;
+      margin: 0;
+      text-shadow: 0 0 10px #009933;
+    }
+    .main {
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .main button {
+      padding: 15px 40px;
+      font-size: 1.3em;
+      background: #ff6600;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .main button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #009933;
+    }
+    .loading {
+      display: none;
+      text-align: center;
+      font-size: 1.2em;
+      color: #009933;
+      margin-top: 20px;
+    }
+    .channels {
+      display: none;
+      padding: 30px;
+      text-align: center;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .channel-card {
+      background: rgba(242, 255, 242, 0.9);
+      border: 2px solid #009933;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .channel-card img {
+      width: 80px;
+      margin-bottom: 10px;
+      border-radius: 50%;
+      border: 2px solid #ff6600;
+    }
+    .channel-card h2 {
+      color: #009933;
+      margin: 10px 0;
+    }
+    .channel-card iframe {
+      width: 100%;
+      height: 300px;
+      border: none;
+      border-radius: 8px;
+    }
+    .back-btn {
+      margin-top: 30px;
+      padding: 12px 25px;
+      background: #ff6600;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .back-btn:hover {
+      background: #009933;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0, 153, 51, 0.9);
+      color: #fff;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="IMG-20251122-WA0072.jpg" alt="Logo NOGAME CHANEL">
+    <h1>NOGAME TV</h1>
+  </header>
+
+  <!-- Bouton VIEW CHANEL -->
+  <div class="main">
+    <button onclick="showChannels()">VIEW CHANEL</button>
+    <div class="loading" id="loading">Chèn yo ap chaje... Tanpri tann...</div>
+  </div>
+
+  <!-- Lis chèn yo -->
+  <div class="channels" id="channels">
+
+    <!-- TELE GINEN -->
+    <div class="channel-card">
+      <img src="images/teleginen.png" alt="Logo Télé Ginen">
+      <h2>Télé Ginen</h2>
+      <iframe src="https://livetvcentral.com/tv/tele-ginen" allowfullscreen></iframe>
+    </div>
+
+    <!-- RTVC -->
+    <div class="channel-card">
+      <img src="images/rtvc.png" alt="Logo RTVC">
+      <h2>RTVC</h2>
+      <iframe src="https://www.radiotelecaraibes.com/caraibes-lives/" allowfullscreen></iframe>
+    </div>
+
+    <!-- TELE METROPOLE -->
+    <div class="channel-card">
+      <img src="images/metropole.png" alt="Logo Télé Metropole">
+      <h2>Télé Metropole</h2>
+      <iframe src="https://qikah.com/blog/tele-metropole-haiti-watch-live" allowfullscreen></iframe>
+    </div>
+
+    <!-- TELE SIGNAL -->
+    <div class="channel-card">
+      <img src="images/signal.png" alt="Logo Télé Signal">
+      <h2>Télé Signal</h2>
+      <iframe src="https://www.youtube.com/@TeleSignal56/streams" allowfullscreen></iframe>
+    </div>
+
+    <!-- ARTE -->
+    <div class="channel-card">
+      <img src="images/arte.png" alt="Logo Arte">
+      <h2>Arte</h2>
+      <iframe src="https://www.arte.tv/fr/direct/" allowfullscreen></iframe>
+    </div>
+
+    <!-- BBC News -->
+    <div class="channel-card">
+      <img src="images/bbc.png" alt="Logo BBC">
+      <h2>BBC News</h2>
+      <iframe src="https://www.bbc.com/news/av" allowfullscreen></iframe>
+    </div>
+
+    <!-- 2M Maroc -->
+    <div class="channel-card">
+      <img src="images/2m.png" alt="Logo 2M Maroc">
+      <h2>2M Maroc</h2>
+      <iframe src="https://www.2m.ma/fr/live/" allowfullscreen></iframe>
+    </div>
+
+    <!-- StreamFire (Films) -->
+    <div class="channel-card">
+      <img src="images/streamfire.png" alt="Logo StreamFire">
+      <h2>StreamFire Movies</h2>
+      <iframe src="https://streamfiretv.com/live" allowfullscreen></iframe>
+    </div>
+
+    <button class="back-btn" onclick="hideChannels()">ACCUEIL</button>
+  </div>
+
+  <footer>
+    © 2025 NOGAME CHANEL — Tout dwa rezève.
+  </footer>
+
+  <script>
+    function showChannels() {
+      document.getElementById('loading').style.display = 'block';
+      setTimeout(() => {
+        document.querySelector('.main').style.display = 'none';
+        document.getElementById('channels').style.display = 'grid';
+        document.getElementById('loading').style.display = 'none';
+      }, 2000);
+    }
+
+    function hideChannels() {
+      document.querySelector('.main').style.display = 'block';
+      document.getElementById('channels').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
